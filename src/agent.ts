@@ -38,7 +38,8 @@ export class DesignAgent extends AIChatAgent<Env> {
     console.log("Before generateText");
 
     const result = await generateText({
-      model: openai.chat("llama3.2:1b"),
+      model: openai.chat("qwen3.5:2b"),
+      system: SYSTEM_PROMPT,
       messages: await convertToModelMessages(this.messages),
       tools,
       stopWhen: stepCountIs(5),
